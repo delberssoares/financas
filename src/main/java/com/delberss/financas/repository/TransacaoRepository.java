@@ -1,4 +1,12 @@
 package com.delberss.financas.repository;
 
-public interface TransacaoRepository {
+import com.delberss.financas.model.Transacao;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public interface TransacaoRepository extends JpaRepository<Transacao, Long> {
+
+    List<Transacao> findByDataBetweenOrderByDataDesc(LocalDate inicio, LocalDate fim);
 }
