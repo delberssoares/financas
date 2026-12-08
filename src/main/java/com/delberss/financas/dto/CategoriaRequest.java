@@ -1,4 +1,5 @@
 package com.delberss.financas.dto;
 
-public record CategoriaRequest() {
-}
+import jakarta.validation.constraints.NotBlank;
+
+public record CategoriaRequest(@NotBlank String nome) {}
