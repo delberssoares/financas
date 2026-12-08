@@ -33,4 +33,10 @@ public class CategoriaService {
     public List<Categoria> listar() {
         return repository.findAll();
     }
+
+    public Categoria buscar(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Categoria não encontrada"));
+    }
 }
